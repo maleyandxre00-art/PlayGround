@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090c14">
+  <title>SPIN//SHIFT — Beyblade Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='17' fill='%230d1825' stroke='%2353e5ee' stroke-width='2'/%3E%3Cpath d='M14 9v22m6-25v28m6-24v20' stroke='%2353e5ee' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Spin Shift home"><span class="brand-mark"><i></i><i></i><i></i></span><span>SPIN<span class="brand-slash">//</span>SHIFT</span></a>
+      <div class="top-center"><span class="live-dot"></span> LIVE ARENA <span class="top-divider">/</span> SEASON 08</div>
+      <div class="top-right"><span class="rank"><span class="rank-icon">✦</span> ROOKIE</span><span class="top-divider">/</span><span class="record">W <b id="wins">03</b> <em>—</em> L <b id="losses">01</b></span><button class="sound-btn" id="soundToggle" aria-label="Toggle sound" title="Toggle sound">♫</button></div>
+    </header>
+    <main class="layout">
+      <section class="battle-column">
+        <div class="section-heading"><div><span class="eyebrow">THE MAIN EVENT</span><h1>BUILD. <span>LAUNCH.</span> DOMINATE.</h1></div><div class="match-pill"><span class="live-dot"></span> MATCH 04 <span class="match-divider">·</span> 1V1</div></div>
+        <div class="arena-frame">
+          <div class="arena-topline"><span class="arena-label"><span class="target-icon">◎</span> SPIN//SHIFT ARENA <span class="arena-sub">— SECTOR 7</span></span><span class="arena-time" id="clock">00:00</span></div>
+          <div class="arena-wrap"><canvas id="arena" aria-label="3D Beyblade battle arena"></canvas>
+            <div class="arena-hud"><div class="player-tag left-tag"><span class="tag-dot cyan"></span><span><b id="playerTagName">YOUR BEY</b><small>PLAYER 01</small></span></div><div class="round-badge"><span>ROUND</span><b>01</b></div><div class="player-tag right-tag"><span class="tag-dot red"></span><span><b>IRON WYRM</b><small>CPU · LVL 04</small></span></div></div>
+            <div class="touch-controls" id="touchControls" aria-label="Touch controls"><div class="touch-pad" id="touchPad"><span class="pad-arrow up">▲</span><span class="pad-arrow left">◀</span><span class="pad-center">✦</span><span class="pad-arrow right">▶</span><span class="pad-arrow down">▼</span></div><button class="touch-burst" id="touchBurst">ϟ<br><small>BURST</small></button></div>
+            <div class="arena-toast" id="toast">READY WHEN YOU ARE</div>
+            <div class="arena-bottom"><div class="spin-meter player-meter"><span>SPIN</span><div class="meter-track"><i id="playerMeter"></i></div><b id="playerSpinText">100%</b></div><div class="arena-coordinates">ARENA CAM <span>◉</span> LOCKED</div><div class="spin-meter cpu-meter"><span>SPIN</span><div class="meter-track"><i id="cpuMeter"></i></div><b id="cpuSpinText">100%</b></div></div>
+          </div>
+          <div class="arena-footer"><span><i class="keycap">W</i><i class="keycap">A</i><i class="keycap">S</i><i class="keycap">D</i> MOVE</span><span><i class="keycap">SPACE</i> BURST DASH</span><span class="arena-footer-right"><span class="status-light"></span> PHYSICS ONLINE</span></div>
+        </div>
+        <div class="battle-bottom">
+          <div class="stat-card"><div class="stat-card-title"><span class="mini-icon cyan-text">◈</span> YOUR BUILD <span class="build-id" id="buildId">#0001</span></div><div class="build-preview"><div class="mini-bey cyan-bey"><i></i></div><div class="build-copy"><b id="buildName">NOVA PHOENIX</b><span id="buildType">BALANCE TYPE <i>·</i> CUSTOM BUILD</span></div><div class="build-power"><small>POWER</small><b id="powerValue">78</b></div></div></div>
+          <div class="stat-card matchup-card"><div class="stat-card-title"><span class="mini-icon red-text">◈</span> OPPONENT INTEL <span class="cpu-level">THREAT: MED</span></div><div class="opp-build"><div class="opp-avatar">IW</div><div><b>IRON WYRM</b><span>ATTACK TYPE <i>·</i> AGGRESSIVE AI</span></div><div class="threat-bars"><i></i><i></i><i></i><i class="dim"></i><i class="dim"></i></div></div></div>
+        </div>
+      </section>
+      <aside class="builder-column">
+        <div class="builder-heading"><div><span class="eyebrow">YOUR FORGE</span><h2>DESIGN YOUR BEY</h2></div><span class="forge-status"><i></i> FORGE READY</span></div>
+        <div class="forge-card">
+          <div class="forge-card-top"><div><span class="step-number">01</span><span class="step-title">IMAGINE IT</span></div><span class="ai-badge">✦ AI FORGE</span></div>
+          <p class="forge-description">Describe your ultimate spinning top. The forge turns your idea into a one-of-a-kind battle machine.</p>
+          <label class="prompt-label" for="prompt">YOUR BEYBLADE CONCEPT <span>BE CREATIVE</span></label>
+          <textarea id="prompt" maxlength="180" placeholder="A blazing phoenix with crimson wings and a gold core...">A cosmic phoenix with electric blue wings and a radiant star core</textarea>
+          <div class="prompt-footer"><span><i class="sparkle">✦</i> <span id="charCount">61</span> / 180</span><span>EXAMPLES <b>↴</b></span></div>
+          <div class="prompt-chips"><button class="prompt-chip" data-prompt="A venomous emerald dragon with toxic green blades">☄ DRAGON</button><button class="prompt-chip" data-prompt="A cyber tiger with orange plasma claws and a steel core">⚡ TIGER</button><button class="prompt-chip" data-prompt="A frozen frost wolf made of ice crystal and silver">❄ FROST</button></div>
+          <button class="forge-button" id="forgeButton"><span class="forge-btn-icon">✦</span> GENERATE MY BEY <span class="button-arrow">↗</span></button>
+        </div>
+        <div class="build-tuning">
+          <div class="tuning-head"><span>02</span> BUILD SPECS <small>GENERATED</small></div>
+          <div class="spec-row"><div><span class="spec-icon attack-icon">✹</span><span>ATTACK</span></div><div class="spec-bar"><i id="attackBar"></i></div><b id="attackStat">72</b></div>
+          <div class="spec-row"><div><span class="spec-icon defense-icon">⬡</span><span>DEFENSE</span></div><div class="spec-bar"><i id="defenseBar"></i></div><b id="defenseStat">64</b></div>
+          <div class="spec-row"><div><span class="spec-icon stamina-icon">◉</span><span>STAMINA</span></div><div class="spec-bar"><i id="staminaBar"></i></div><b id="staminaStat">81</b></div>
+          <div class="spec-row"><div><span class="spec-icon burst-icon">ϟ</span><span>BURST</span></div><div class="spec-bar"><i id="burstBar"></i></div><b id="burstStat">69</b></div>
+        </div>
+        <div class="launch-section"><div class="launch-hint"><span class="launch-spark">✦</span><span>YOUR BEY. YOUR RULES.<br><b>LET IT RIP.</b></span></div><button class="launch-button" id="launchButton"><span class="launch-play">▶</span><span>LAUNCH BATTLE</span><b>↗</b></button></div>
+        <div class="tip-box"><span class="tip-icon">✳</span><span><b>PRO TIP</b> Keep moving to build momentum. Time your burst dash to knock your rival out of the arena!</span></div>
+      </aside>
+    </main>
+    <footer class="site-footer"><span>SPIN//SHIFT <i>© 2025</i></span><span>BUILT FOR THE BATTLE <b>✦</b></span><span>NO LIMITS. JUST SPINS.</span></footer>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
